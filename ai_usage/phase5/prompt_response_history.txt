@@ -8,7 +8,7 @@ Prompts and responses below are summarized rather than reproduced verbatim. The 
 ========================================================================
 [David] Generative AI Tool Used: Claude
 Claude Code, Claude Opus 5.5 model
-24–28 November 2026
+24–29 November 2026
 
 ========================================================================
 [David] Claude Entry 1 – Phase 5 Handoff and Readiness Audit
@@ -212,12 +212,56 @@ Claude read both files in full, added Claude Entries 6 to 9 and ChatGPT Entries 
 Files modified: `ai_usage/phase5/README.txt`, `ai_usage/phase5/prompt_response_history.txt`.
 
 ========================================================================
+[David] Claude Entry 10 – TransactionFileReader Unit Tests
+29 November 2026
+
+[David] Prompt Summary:
+
+David updated his local repository to the latest merged `main`, which had a baseline of 92 passing Phase 5 tests, and then created the branch `phase5-transaction-file-reader-tests` himself (ChatGPT Entry 11). Using the review-first prompt prepared with ChatGPT, David asked Claude to work on `phase4/src/fileio/transaction_file_reader.py` only. Claude was to re-read the current source and its dependencies and, for every hand-written method, give the signature and control flow, a test-case table (test name, input, expected result, statement or branch exercised, normal/boundary/error kind, and whether the test is required for statement coverage or an extra partition), the pytest class structure with one class per production method in `phase5/tests/unit/test_transaction_file_reader.py`, and the proposed code, without writing anything into the repository. The tests had to use only standard Python and pytest, reuse the `write_text` fixture, use `tmp_path` for raw bytes, be independent, use `pytest.raises`, take expected results from the Phase 4 design, interface and documented decisions rather than from the program's output, check only the meaningful parts of error descriptions, and avoid re-testing `Money`, `FixedWidthFormat` or transaction validate/apply behaviour. Drafts could be run only in a scratch copy.
+
+After ChatGPT reviewed the complete plan (ChatGPT Entry 11), David approved it and asked Claude to write only the test file, run it and the full Phase 5 suite, re-run the scratch-only statement-coverage check, show `git status --short` and `git diff --stat`, and classify any failure before changing anything.
+
+[David] Claude Response Summary:
+
+Claude:
+- re-read `transaction_file_reader.py` and its dependencies and identified 12 hand-written methods: `read`, `_parse`, `_parse_create`, `_parse_delete`, `_parse_sell`, `_parse_buy`, `_parse_refund`, `_parse_add_credit`, `_parse_end_of_session`, `_check_layout`, `_text` and `_money`;
+- checked the record layouts and the Phase 4 design decisions that apply to the reader: fatal malformed lines, unknown codes and a merged file not ending with 00 (B4), the AM account type (B7), the 06 credit as the amount added (B9), the transaction type ignored in 02, 06 and 00 records (B11), the 02 credit ignored (B12) and LF or CRLF input (B13);
+- proposed 41 test functions, collected as 48 pytest tests, in 12 pytest classes, one per production method;
+- covered transactions returned in file order, CRLF input, the lone 00 empty daily file, a file without a final line ending, a missing file, invalid UTF-8, a malformed line reported with its line number, a blank line, a file not ending with 00, an empty file, dispatch of all seven transaction codes, unknown and too-short codes, the fields each record parser extracts, ignored type and credit fields, a missing separator specific to each record type, the bare and 31-character 00 forms, wrong widths, and the zero-filled money field;
+- identified 21 collected tests as sufficient for method-by-method statement coverage and the remaining 27 as extra boundary, error and partition cases, and listed the partitions it deliberately left out because the design does not specify them;
+- read the parsed fields from the transactions' private attributes as deliberate white-box checks, because the transaction classes expose only the record and the parser must be shown to extract the correct fields;
+- did not duplicate transaction validate/apply behaviour and did not re-test `Money` or `FixedWidthFormat` internals;
+- reported that its first scratch-copy baseline gave 4 failures because it had not copied `phase4/sample_data`, which some existing tests read; after it corrected the scratch setup the baseline matched 92 passing tests. This was a test environment/setup issue in the scratch copy, not a test defect or a system defect;
+- after David's review and approval, wrote only `phase5/tests/unit/test_transaction_file_reader.py`, identical to the approved draft;
+- ran the new file (48 passed) and the full Phase 5 suite (140 passed: the 92-test baseline plus 48);
+- used the scratch-only standard-library tracer as a development check and reported all 76 `TransactionFileReader` method-body lines hit, with no misses;
+- reported no test defects and no system defects.
+
+File written: `phase5/tests/unit/test_transaction_file_reader.py`.
+
+Claude did not stage, commit, push, pull, merge or rebase anything. No Phase 4 source code was changed.
+
+========================================================================
+[David] Claude Entry 11 – AI-Usage Record Update
+29 November 2026
+
+[David] Prompt Summary:
+
+Asked Claude to update this AI-usage record (`ai_usage/phase5/README.txt` and this history file) with David's completed TransactionFileReader work and the corresponding Claude and ChatGPT assistance, preserving all earlier entries and the existing format, without modifying source or test files or performing any Git operation, and without claiming that the TransactionFileReader test file had been committed. David supplied the summary of his ChatGPT use and of the Git steps he carried out himself.
+
+[David] Claude Response Summary:
+
+Claude added Claude Entries 10 and 11 and ChatGPT Entry 11, and updated the README's date ranges, Claude and ChatGPT summaries, list of written files and current status.
+
+Files modified: `ai_usage/phase5/README.txt`, `ai_usage/phase5/prompt_response_history.txt`.
+
+========================================================================
 End of David's Claude record.
 
 ========================================================================
 [David] Generative AI Tool Used: ChatGPT (GPT-5.6 Sol)
 
-The following is a condensed record of David's ChatGPT use during Phase 5 from 24–28 November 2026. Exact dates for Entries 1 to 6 were not recorded, so each of those entries gives the range 24–27 November 2026; Entries 7 to 10 give the date or range on which the work took place. Prompts and responses are summarized rather than reproduced verbatim. The summaries preserve the purpose of each request, the relevant constraints, the files or project areas affected, and the substantive assistance provided.
+The following is a condensed record of David's ChatGPT use during Phase 5 from 24–29 November 2026. Exact dates for Entries 1 to 6 were not recorded, so each of those entries gives the range 24–27 November 2026; Entries 7 to 11 give the date or range on which the work took place. Prompts and responses are summarized rather than reproduced verbatim. The summaries preserve the purpose of each request, the relevant constraints, the files or project areas affected, and the substantive assistance provided.
 
 ChatGPT did not directly modify repository files or Git history. David directed Claude himself and approved every repository change.
 
@@ -393,6 +437,24 @@ ChatGPT:
 - noticed that the writer test file had been created while David was still on the reader branch;
 - guided David to stash the untracked writer test, return to `main`, create `phase5-master-file-writer-tests`, restore the file and rerun the suite;
 - explained why the resulting 50 passing tests on the independent branch were correct: the 37 tests on `main` plus the 13 writer tests.
+
+========================================================================
+[David] ChatGPT Entry 11 – TransactionFileReader Test Review and Start of Work
+29 November 2026
+
+[David] Prompt Summary:
+
+Asked ChatGPT to check the updated `main` baseline and guide the start of the TransactionFileReader work, to prepare the Claude prompt, and then supplied Claude's complete test plan and later its results.
+
+[David] ChatGPT Response Summary:
+
+ChatGPT:
+- reviewed the updated `main` baseline of 92 passing Phase 5 tests;
+- guided the branch and start-of-work workflow, in which David created the branch `phase5-transaction-file-reader-tests` from the updated `main`;
+- prepared the review-first TransactionFileReader prompt for Claude;
+- reviewed Claude's complete 48-test plan before David approved writing it, including the use of private transaction attributes as deliberate white-box checks, keeping the blank-line case as an extra case rather than a specification requirement, allowing the additional `_parse` dispatch cases, and avoiding duplication of transaction validate/apply behaviour and redundant `Money`/`FixedWidthFormat` testing;
+- reviewed the final results and confirmed that the expected totals were reached (48 passed for the new file and 140 for the full Phase 5 suite), that no Phase 4 source code had changed, and that David's assigned Phase 5 test implementation areas were now complete;
+- advised that the final report's coverage figures still need to come from PyCharm Run with Coverage rather than Claude's scratch tracer.
 
 ========================================================================
 End of David's ChatGPT record.
