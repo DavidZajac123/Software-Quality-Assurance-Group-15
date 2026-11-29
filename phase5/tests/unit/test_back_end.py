@@ -149,7 +149,9 @@ def error_line(record):
 
 class TestBackEndApplyAllPaths:
     """Path coverage for BackEnd._apply_all (report Section 3): every path with the loop run 0, 1
-    and 2 times. F = the transaction fails validate, P = it passes."""
+    and 2 times, plus one run of M (many) times, following the course's loop rule (0, 1, 2, M).
+    F = the transaction fails validate, P = it passes.
+    """
 
     def apply_all(self, tmp_path, make_state, transactions):
         """Runs _apply_all on the transactions and returns the error log it used."""
@@ -203,3 +205,10 @@ class TestBackEndApplyAllPaths:
         assert t1.applied and t2.applied
         assert log.count() == 0
         assert capsys.readouterr().out == ""
+
+    def test_path_8_loop_runs_many_times(self, tmp_path, make_state, capsys):
+        transactions = [passing("T1"), failing("T2"), failing("T3"), passing("T4"), passing("T5")] # M = 5
+        log = self.apply_all(tmp_path, make_state, transactions)
+        assert [t.applied for t in transactions] == [True, False, False, True, True]
+        assert log.count() == 2
+        assert capsys.readouterr().out.splitlines() == [error_line("T2"), error_line("T3")]
