@@ -22,7 +22,7 @@ class RefundTransaction(Transaction):
         return self.CODE
 
     def validate(self, state: SystemState) -> str:
-        """Fails when the buyer or the seller has no account, or the seller's credit is less than the amount."""
+        """Validates both accounts, sufficient seller credit and the buyer's maximum balance."""
         buyer_account = state.find_account(self._buyer)
         if buyer_account is None:
             return f"Buyer '{self._buyer}' does not exist."
@@ -33,6 +33,10 @@ class RefundTransaction(Transaction):
 
         if seller_account.credit_cents < self._amount_cents:
             return f"Seller '{self._seller}' credit is less than the amount of the game."
+
+        if buyer_account.credit_cents + self._amount_cents > 99999999:
+            return f"Buyer '{self._buyer}' would exceed the maximum account balance."
+
         return ""
 
     def apply(self, state: SystemState) -> None:
