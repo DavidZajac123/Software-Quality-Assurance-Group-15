@@ -4,8 +4,8 @@ Generative AI was used during Phase 5 of the CSCI 3060U Software Quality Assuran
 
 [David] Tools used
 
-- Claude (Claude Code, Claude Opus 5.5), 24–28 November 2026.
-- ChatGPT (GPT-5.6 Sol), 24–28 November 2026.
+- Claude (Claude Code, Claude Opus 5.5), 24–29 November 2026.
+- ChatGPT (GPT-5.6 Sol), 24–29 November 2026.
 
 David's prompt and response history is recorded in `prompt_response_history.txt`, with a separate record for each tool.
 
@@ -36,7 +36,8 @@ Claude assisted with:
 - after Raihan shared the report template, refactoring the `Money` and `FixedWidthFormat` tests into one pytest class per production method (`TestMoneyParse`, `TestMoneyFormat`, `TestFixedWidthFormatPadRight`, `TestFixedWidthFormatField`) without changing any test input or expected result;
 - re-reading `MasterFileReader`, preparing a white-box test plan for `read_accounts`, `read_listings`, `read_collection`, `_read_lines` and `_check_layout`, and, after David's review and adjustments, writing and running its 26 tests in five pytest classes;
 - re-reading `MasterFileWriter`, preparing a white-box test plan for `write_accounts`, `write_listings`, `write_collection` and `_write_lines`, and, after David's review, writing and running its 13 tests in four pytest classes;
-- checking every proposal in a temporary scratchpad copy of the repository before it was shown to David, including a scratch-only statement-coverage check written with the Python standard library and used only as a development check (it reported every method-body statement hit in `money.py`, `fixed_width_format.py`, `master_file_reader.py` and `master_file_writer.py`).
+- re-reading `TransactionFileReader`, identifying its 12 hand-written methods (`read`, `_parse`, `_parse_create`, `_parse_delete`, `_parse_sell`, `_parse_buy`, `_parse_refund`, `_parse_add_credit`, `_parse_end_of_session`, `_check_layout`, `_text` and `_money`), preparing a white-box test plan of 41 test functions collected as 48 pytest tests in 12 pytest classes (one per production method), of which 21 are sufficient for method-by-method statement coverage and 27 are extra boundary, error and partition cases, and, after David's review, writing and running those tests; the tests deliberately read private transaction attributes as white-box checks of the fields the parser extracts, and they do not duplicate transaction validate/apply behaviour or re-test `Money` or `FixedWidthFormat` internals;
+- checking every proposal in a temporary scratchpad copy of the repository before it was shown to David, including a scratch-only statement-coverage check written with the Python standard library and used only as a development check (it reported every method-body statement hit in `money.py`, `fixed_width_format.py`, `master_file_reader.py`, `master_file_writer.py` and `transaction_file_reader.py`). For `TransactionFileReader`, Claude's first scratch-copy run gave 4 failures because Claude had not copied `phase4/sample_data`, which some existing tests read; after the scratch setup was corrected the baseline matched the 92 passing tests. This was a test environment/setup issue in the scratch copy, not a test defect or a system defect.
 
 What David reviewed and approved:
 - David decided that statement coverage will be measured with PyCharm's built-in Run with Coverage and that neither `coverage.py` nor `pytest-cov` will be added;
@@ -45,6 +46,7 @@ What David reviewed and approved:
 - David asked for and reviewed the pytest-class refactor of the two utility test files, following the report template's one-pytest-class-per-method convention;
 - David reviewed the MasterFileReader test plan and, before approving it, asked Claude to check only the required parts of error descriptions rather than exact wording the design does not prescribe, and to mark the lines-after-END case as an extra interface/robustness test;
 - David reviewed and approved the MasterFileWriter test plan, including its distinction between the 4 tests required for statement coverage and the 9 extra tests;
+- David reviewed the complete 48-test TransactionFileReader plan, with ChatGPT's review of the private-attribute white-box checks, the blank-line case kept as an extra case rather than a specification requirement, and the additional `_parse` dispatch cases, and then approved writing it;
 - David approved each change before Claude wrote it.
 
 What was written into the repository (by Claude, at David's explicit request, after his approval):
@@ -55,18 +57,21 @@ What was written into the repository (by Claude, at David's explicit request, af
 - `phase5/tests/unit/test_fixed_width_format.py` (new; later refactored into the pytest classes `TestFixedWidthFormatPadRight` and `TestFixedWidthFormatField`);
 - `phase5/tests/unit/test_master_file_reader.py` (new; 26 tests);
 - `phase5/tests/unit/test_master_file_writer.py` (new; 13 tests);
-- `ai_usage/phase5/README.txt` and `ai_usage/phase5/prompt_response_history.txt` (this record, last updated 28 November 2026), which David reviews before committing.
+- `phase5/tests/unit/test_transaction_file_reader.py` (new; 48 collected tests);
+- `ai_usage/phase5/README.txt` and `ai_usage/phase5/prompt_response_history.txt` (this record, last updated 29 November 2026), which David reviews before committing.
 
-At David's explicit request, Claude created the local branch `phase5-utilities-tests` from `main` at commit `4832e1f`, staged only the first five files above and made one local commit. At David's request Claude then amended only that commit's message to remove the `Co-Authored-By` trailer. Claude did not push, pull, merge or rebase anything. For all later work Claude performed no Git operations. David handled the Git operations himself, with ChatGPT guidance, for the work that has reached those stages (creating branches, committing, pushing and opening pull requests); the status list below gives the current state of each piece of work, including that the MasterFileWriter tests have not yet been committed.
+At David's explicit request, Claude created the local branch `phase5-utilities-tests` from `main` at commit `4832e1f`, staged only the first five files above and made one local commit. At David's request Claude then amended only that commit's message to remove the `Co-Authored-By` trailer. Claude did not push, pull, merge or rebase anything. For all later work Claude performed no Git operations. David handled the Git operations himself, with ChatGPT guidance, for the work that has reached those stages (creating branches, committing, pushing and opening pull requests); the status list below gives the current state of each piece of work, including that the TransactionFileReader tests have not yet been committed. Claude did not stage, commit, push, pull, merge or rebase anything for the TransactionFileReader work.
 
-Status at the time of this update (28 November 2026):
+Status at the time of this update (29 November 2026):
+- all of David's assigned Phase 5 test implementation areas are complete: `Money`, `FixedWidthFormat`, `MasterFileReader`, `MasterFileWriter` and `TransactionFileReader`;
 - the pytest-class refactor of `test_money.py` and `test_fixed_width_format.py` was committed by David on `phase5-utilities-classes` and has been merged into `main`;
-- `test_master_file_reader.py` was committed by David on its own branch, `phase5-master-file-reader-tests`, and submitted as its own pull request;
-- `test_master_file_writer.py` exists as an untracked file on the branch `phase5-master-file-writer-tests` and has not yet been committed;
-- the `TransactionFileReader` tests have not been written yet;
-- statement coverage has so far been checked only with the scratch-only tracer during development; the final PyCharm Run with Coverage figures for the report have not yet been collected.
+- `test_master_file_reader.py` was committed by David on `phase5-master-file-reader-tests` and has been merged into `main`;
+- `test_master_file_writer.py` was committed by David on `phase5-master-file-writer-tests` and has been merged into `main`;
+- David updated to the latest merged `main`, which had a baseline of 92 passing Phase 5 tests, and created the branch `phase5-transaction-file-reader-tests`;
+- `test_transaction_file_reader.py` exists as an untracked file on `phase5-transaction-file-reader-tests` and has not yet been committed; on that branch the new file gives 48 passed and the full Phase 5 suite gives 140 passed;
+- statement coverage has so far been checked only with the scratch-only tracer during development (for `TransactionFileReader`, all 76 method-body lines hit with no misses); the final PyCharm Run with Coverage figures for the report have not yet been collected.
 
-No Phase 4 source code was changed. All of David's tests written so far (`Money`, `FixedWidthFormat`, `MasterFileReader` and `MasterFileWriter`) pass, and no test defects or system defects have been found in them.
+No Phase 4 source code was changed. All of David's tests (`Money`, `FixedWidthFormat`, `MasterFileReader`, `MasterFileWriter` and `TransactionFileReader`) pass, and no test defects or system defects have been found in them.
 
 [David] ChatGPT use
 
@@ -83,7 +88,10 @@ ChatGPT was used during Phase 5 to:
 - draft the review-first Claude prompt for `MasterFileReader` and review Claude's test plan and results, including loosening exact error-message assertions;
 - explain how to complete Sections 2, 4, 5 and 6 of the shared Phase 5 test report, including using the final PyCharm coverage numbers and not inventing failures;
 - draft the review-first Claude prompt for `MasterFileWriter` and review Claude's test plan and results;
-- guide the Git branch isolation of the reader and writer work, including the separate `phase5-master-file-reader-tests` and `phase5-master-file-writer-tests` branches and moving the untracked writer test off the reader branch.
+- guide the Git branch isolation of the reader and writer work, including the separate `phase5-master-file-reader-tests` and `phase5-master-file-writer-tests` branches and moving the untracked writer test off the reader branch;
+- review the updated `main` baseline of 92 passing Phase 5 tests and guide the start of the TransactionFileReader work on the branch `phase5-transaction-file-reader-tests`;
+- prepare the review-first Claude prompt for `TransactionFileReader` and review Claude's complete 48-test plan before David approved writing it, including the private-attribute white-box checks, keeping the blank-line case as an extra case, allowing the additional `_parse` dispatch cases, and avoiding duplicated transaction validate/apply behaviour and redundant `Money`/`FixedWidthFormat` tests;
+- review the final TransactionFileReader results, confirm the expected totals (48 and 140 passed), that no Phase 4 source code had changed and that David's assigned Phase 5 test implementation areas were complete, and advise that the report's coverage figures must still come from PyCharm Run with Coverage rather than Claude's scratch tracer.
 
 ChatGPT did not directly modify repository files or Git history. ChatGPT reviewed, advised and drafted prompts and messages; David directed Claude himself and approved every repository change.
 
