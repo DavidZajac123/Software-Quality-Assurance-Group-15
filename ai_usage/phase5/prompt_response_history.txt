@@ -458,3 +458,124 @@ ChatGPT:
 
 ========================================================================
 End of David's ChatGPT record.
+
+========================================================================
+[Raihan] Generative AI Tool Used: Claude
+Claude (Cowork in the Claude desktop app), Claude Opus 5.5 and Claude Sonnet 5.5 models
+26–30 November 2026
+
+========================================================================
+[Raihan] Claude Entry 1 – Phase 5 Plan and Work Split
+26 November 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+Shared the Phase 4 result (10/10), David's Phase 5 plan and the Phase 5 handout. Asked Claude to plan the next steps for Phase 5 and to draft an update telling the group what Raihan would do.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- summarized the Phase 5 deliverables and marking scheme;
+- proposed keeping the Phase 4 ownership: Raihan takes BackEnd, backend.main, ErrorLog and FatalInputError plus the report template; David takes fileio, Money and FixedWidthFormat; Sanjith takes transactions and state, with Raihan offering to take state;
+- recommended BackEnd._apply_all as the path-coverage method because it has a loop with a decision inside it;
+- recommended recording L2 and L3 as failing tests before fixing them, with expected values taken from the specification;
+- drafted the message to the group.
+
+No repository files were changed.
+
+========================================================================
+[Raihan] Claude Entry 2 – Task Guide and Report Template
+27 November 2026 (Claude Opus 5.5, then Claude Sonnet 5.5)
+
+[Raihan] Prompt Summary:
+
+Asked for a step-by-step guide so Raihan could write his part himself, with Claude assigning the tasks. Then shared the report template and asked Claude to check it, create the group's report document and write a short message for the group.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- split Raihan's work into seven tasks (setup, PyCharm, FatalInputError and ErrorLog tests, BackEnd and main tests, coverage, report) with what to do for each;
+- created the Phase 5 test-report template with six sections (how the tests are organized and run, statement coverage per method, path coverage, table of results, statement coverage achieved, failures and fixes), each with its table headers;
+- drafted the message sharing the template. Raihan copied the template into the group's Google Doc.
+
+========================================================================
+[Raihan] Claude Entry 3 – PyCharm and Coverage Setup
+27 November 2026 (Claude Sonnet 5.5)
+
+[Raihan] Prompt Summary:
+
+Described the PyCharm setup and the first pytest run, asked what running "with Coverage" means and how to do it, and reported that PyCharm Community showed no Run with Coverage option.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- explained that statement coverage reports which source lines the tests execute;
+- gave steps to install coverage.py in the project's virtual environment and run coverage run and coverage report -m from the PyCharm terminal;
+- advised adding .venv/ and .idea/ to .gitignore if they showed as untracked.
+
+========================================================================
+[Raihan] Claude Entry 4 – FatalInputError and ErrorLog Tests
+27 November 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+Shared Raihan's first draft of the FatalInputError and ErrorLog tests and asked how to complete the task properly.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- reviewed the draft against the handout (one pytest class per method) and README decisions B2 and B4;
+- gave corrected code for test_fatal_input_error.py (3 tests in TestFatalInputErrorInit) and test_error_log.py (6 tests in four classes, one per method);
+- gave the three .gitignore lines (.venv/, .idea/ and .coverage) so the virtual environment, PyCharm settings and coverage data are never committed;
+- confirmed from Raihan's run that 37 tests passed and that error_log.py and fatal_input_error.py were at 100% statement coverage.
+
+========================================================================
+[Raihan] Claude Entry 5 – BackEnd and backend.main Tests, Path Suite
+28 November 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+Asked for the next tasks after the first pull request was merged, continuing without David's and Sanjith's parts.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- gave test_back_end.py with one pytest class per method: __init__, _load_state, _write_state and run (a normal run, a fatal error in a master file, a fatal error in the transaction file);
+- gave TestBackEndApplyAllPaths: 7 tests using stub transactions that cover every path through _apply_all with the loop run 0, 1 and 2 times;
+- gave test_backend_main.py: wrong number of arguments, a normal run, and the script entry point;
+- took the expected new master files from the README smoke-run output and the error lines from decisions B2 and B4;
+- ran every test in a scratch copy first, then confirmed from Raihan's run that 53 tests passed and that backend.py, back_end.py and file_set.py were at 100% statement coverage.
+
+========================================================================
+[Raihan] Claude Entry 6 – Loop Rule, Control Flow Graph and Report Content
+29 November 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+After the merges, asked Claude to update what it needed for the next step and to say where to fill in the report, then to confirm that its content matched the files in Raihan's repository.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- found that the path suite ran the loop only 0, 1 and 2 times while the course's loop rule needs 0, 1, 2 and M, and gave an eighth path test with M = 5;
+- showed in a scratch copy that a mutated loop stopping after two transactions passed paths 1 to 7 and failed only path 8;
+- drew the control flow graph of _apply_all (6 nodes, 7 edges, V(G) = 7 − 6 + 2 = 3, with the 3 basis paths);
+- measured with coverage.py which lines each of Raihan's tests executes, and wrote the report content for Sections 1 to 4;
+- compared the content with the files in Raihan's repository and found them identical.
+
+========================================================================
+[Raihan] Claude Entry 7 – Report Draft and AI Record
+30 November 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+Asked Claude to turn the report template into an updated draft with everything done so far, to list what is left for Raihan, and to prepare his AI-usage record.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- created an updated report draft: the test inventory (141 tests in 9 files), Raihan's 11 method tables, the path-coverage section with the CFG, Raihan's 26 result rows, the current coverage snapshot (96%), the expected L2 and L3 failure rows, and placeholders for David's and Sanjith's methods;
+- drafted this record in the same format as David's entries.
+
+========================================================================
+End of Raihan's Claude record.
