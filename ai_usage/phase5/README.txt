@@ -96,3 +96,43 @@ ChatGPT was used during Phase 5 to:
 ChatGPT did not directly modify repository files or Git history. ChatGPT reviewed, advised and drafted prompts and messages; David directed Claude himself and approved every repository change.
 
 Prompts and responses in the history file are summarized rather than reproduced verbatim while preserving the purpose, constraints, affected project areas and substantive AI contribution.
+
+[Raihan] Tools used
+
+- Claude (Cowork in the Claude desktop app), Claude Opus 5.5 and Claude Sonnet 5.5 models, 26–30 November 2026.
+
+Raihan's prompt and response history is recorded in `prompt_response_history.txt`.
+
+[Raihan] Phase 5 ownership
+
+Raihan took the unit tests for `BackEnd` (control), `main` in `backend.py`, `ErrorLog` and `FatalInputError`, the path-coverage suite for `BackEnd._apply_all`, the shared test-report template and the report sections for these methods.
+
+[Raihan] Claude use
+
+Claude assisted with:
+- planning the Phase 5 split by Phase 4 ownership and recommending `BackEnd._apply_all` as the path-coverage method (a loop with a decision inside it, V(G) = 3);
+- a step-by-step task list for Raihan's part;
+- creating the shared test-report template (six sections, each with its table);
+- setting up PyCharm and measuring statement coverage with coverage.py in the PyCharm terminal, because Raihan's PyCharm Community edition has no Run with Coverage;
+- reviewing Raihan's draft tests for `FatalInputError` and `ErrorLog` and giving corrected code (9 tests in 5 pytest classes);
+- the `BackEnd` and `backend.main` tests (16 tests, including 7 path tests that use stub transactions), each run in a scratch copy before Raihan added it;
+- pointing out that the course's loop rule needs 0, 1, 2 and M iterations, giving the 8th path test (M = 5), and showing with a mutated loop that only that test catches a loop that stops after two transactions;
+- the control flow graph of `BackEnd._apply_all` (6 nodes, 7 edges, V(G) = 3);
+- the report content for Raihan's methods (Sections 1 to 4, with the lines each test executes measured by coverage.py) and an updated report draft for the group;
+- drafting pull-request descriptions, a review comment on David's TransactionFileReader pull request, and messages to the group. Prompts that only produced such text are not listed in the history file.
+
+What Raihan reviewed and decided:
+- Raihan read each test before adding it to the repository himself, ran the tests and coverage in PyCharm, and confirmed the results before each pull request;
+- Raihan chose `BackEnd._apply_all` as the path-coverage method and decided to add the M-iterations test;
+- Raihan did all Git work himself (branches, commits, pushes, pull requests and his review of David's pull request). Claude ran no Git commands and wrote no files into the repository.
+
+Files Claude assisted with:
+- `phase5/tests/unit/test_fatal_input_error.py` (3 tests);
+- `phase5/tests/unit/test_error_log.py` (6 tests);
+- `phase5/tests/unit/test_back_end.py` (14 tests, 8 of them the path suite);
+- `phase5/tests/unit/test_backend_main.py` (3 tests);
+- `.gitignore` (`.venv/`, `.idea/` and `.coverage`);
+- Raihan's entries in `ai_usage/phase5/README.txt` and `prompt_response_history.txt`;
+- outside the repository: the test-report template and draft, and the CFG figure.
+
+Status at the time of this update (30 November 2026): Raihan's 26 tests pass, and with David's tests 141 tests pass on the unchanged Phase 4 code. `backend.py`, `control/back_end.py`, `control/file_set.py`, `utilities/error_log.py` and `utilities/fatal_input_error.py` are at 100% statement coverage. Raihan did not change any Phase 4 source code, and his tests found no failures in his methods.
