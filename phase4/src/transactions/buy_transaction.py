@@ -24,16 +24,34 @@ class BuyTransaction(Transaction):
         return self.CODE
 
     def validate(self, state: SystemState) -> str:
-        """Fails when the buyer or the seller has no account, the buyer already owns the game, or the buyer's credit is less than the price."""
+        """Validates the accounts, ownership, listing, price and credit balances."""
         buyer_account = state.find_account(self._buyer)
         if buyer_account is None:
             return f"Buyer '{self._buyer}' does not exist."
-        if state.find_account(self._seller) is None:
+
+        seller_account = state.find_account(self._seller)
+        if seller_account is None:
             return f"Seller '{self._seller}' does not exist."
+
         if state.owns_game(self._buyer, self._game_name):
             return f"Buyer '{self._buyer}' already owns '{self._game_name}'."
+
         if buyer_account.credit_cents < self._price_cents:
             return f"Buyer '{self._buyer}' has insufficient credit."
+
+        listing = state.find_listing(self._game_name)
+        if listing is None:
+            return f"Game '{self._game_name}' is not listed for sale."
+
+        if listing.seller != self._seller:
+            return f"Seller '{self._seller}' does not match the game listing."
+
+        if listing.price_cents != self._price_cents:
+            return f"Price of '{self._game_name}' does not match the game listing."
+
+        if seller_account.credit_cents + self._price_cents > 99999999:
+            return f"Seller '{self._seller}' would exceed the maximum account balance."
+
         return ""
 
     def apply(self, state: SystemState) -> None:

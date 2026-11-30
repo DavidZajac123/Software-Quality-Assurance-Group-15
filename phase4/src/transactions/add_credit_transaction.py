@@ -21,9 +21,16 @@ class AddCreditTransaction(Transaction):
         return self.CODE
 
     def validate(self, state: SystemState) -> str:
-        """Fails when no account with this username exists."""
-        if state.find_account(self._username) is None:
+        """Fails when the account does not exist or the maximum balance is exceeded."""
+        account = state.find_account(self._username)
+
+        if account is None:
             return f"User '{self._username}' does not exist."
+
+        # Check that the new balance does not exceed the maximum.
+        if account.credit_cents + self._amount_cents > 99999999:
+            return f"User '{self._username}' would exceed the maximum account balance."
+
         return ""
 
     def apply(self, state: SystemState) -> None:
