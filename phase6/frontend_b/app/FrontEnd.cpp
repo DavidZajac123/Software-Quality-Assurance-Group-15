@@ -146,11 +146,11 @@ void FrontEnd::handleListAccounts() {
     // Display all user accounts
     displayMessage("Active accounts:");
     output << left << setw(16) << "Username"
-           << setw(15) << "Type" << "Credit\n";
+           << setw(16) << "Type" << "Credit\n";
 
     for (const User& user : users.getUsers()) {
         output << left << setw(16) << user.getUsername()
-               << setw(15) << user.getTypeName()
+               << setw(16) << user.getTypeName()
                << fixed << setprecision(2) << user.getCredit() << "\n";
     }
 
