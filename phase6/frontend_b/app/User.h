@@ -34,6 +34,7 @@ class User {
             if (accountType == "FS") return "full-standard";
             if (accountType == "BS") return "buy-standard";
             if (accountType == "SS") return "sell-standard";
+            if (accountType == "AM") return "account-manager";
             return "unknown";
         }
 
@@ -43,6 +44,7 @@ class User {
             if (typeName == "full-standard") return "FS";
             if (typeName == "buy-standard") return "BS";
             if (typeName == "sell-standard") return "SS";
+            if (typeName == "account-manager") return "AM";
             return "";
         }
 

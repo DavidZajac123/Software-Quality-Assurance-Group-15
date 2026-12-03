@@ -35,3 +35,15 @@ Enter transaction:
 --- transactions
 00 admin01         AA 000500.00
 EOF
+
+mk login_account_manager_success <<'EOF'
+login
+manager01
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF

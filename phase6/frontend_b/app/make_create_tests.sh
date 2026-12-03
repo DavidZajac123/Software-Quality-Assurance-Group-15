@@ -11,7 +11,7 @@ full-standard
 logout
 --- terminal
 Enter transaction: Enter username: Logged in as admin01.
-Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard): User newplayer created.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User newplayer created.
 Enter transaction: Logged out.
 Enter transaction: 
 --- transactions
@@ -28,7 +28,7 @@ admin
 logout
 --- terminal
 Enter transaction: Enter username: Logged in as admin01.
-Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard): Error: That username is already taken.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): Error: That username is already taken.
 Enter transaction: Logged out.
 Enter transaction: 
 --- transactions
@@ -44,7 +44,7 @@ admin
 logout
 --- terminal
 Enter transaction: Enter username: Logged in as admin01.
-Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard): Error: Usernames can be at most 15 characters long.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): Error: Usernames can be at most 15 characters long.
 Enter transaction: Logged out.
 Enter transaction: 
 --- transactions
@@ -74,9 +74,26 @@ vip
 logout
 --- terminal
 Enter transaction: Enter username: Logged in as admin01.
-Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard): Error: Unknown account type.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): Error: Unknown account type.
 Enter transaction: Logged out.
 Enter transaction: 
 --- transactions
+00 admin01         AA 000500.00
+EOF
+
+mk create_account_manager_success <<'EOF'
+login
+admin01
+create
+newmanager
+account-manager
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as admin01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User newmanager created.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+01 newmanager      AM 000000.00
 00 admin01         AA 000500.00
 EOF

@@ -18,7 +18,8 @@ seller01        sell-standard  50.00
 pooruser        buy-standard   10.00
 deleteme        full-standard  20.00
 sysadmin        admin          900.00
-7 account(s).
+manager01       account-manager300.00
+8 account(s).
 Enter transaction: Logged out.
 Enter transaction: 
 --- transactions
