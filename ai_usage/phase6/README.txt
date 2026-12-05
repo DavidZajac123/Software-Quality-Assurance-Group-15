@@ -1,0 +1,80 @@
+Phase 6 AI Usage
+
+Generative AI was used during Phase 6 of the CSCI 3060U Software Quality Assurance project. Each group member is responsible for documenting their own AI use. Entries are identified by group member name.
+
+[David] Tools used
+
+- Claude (Claude Code, Claude Opus 5.5), 2–5 December 2026.
+- ChatGPT (GPT-5.6 Sol), December 2026.
+
+David's prompt and response history is recorded in `prompt_response_history.txt`, with a separate record for each tool.
+
+[David] Phase 6 ownership and group context
+
+In Phase 6, Front End B (the replacement Front End supplied by the client) and the group's Python Back End remain separate programs that communicate through text files. Raihan owns the Daily script, and Sanjith owns the Weekly script and the five-day transaction-session data. David owns the Front End B requirement-change support and its tests, and later integration verification and documentation.
+
+The requirement change in David's area is the Account Manager (`AM`) account type. The Back End already accepted, stored and wrote `AM` from Phase 4 (decision B7), but the original Front End B recognised only `AA`, `FS`, `BS` and `SS`.
+
+[David] Claude use
+
+Claude assisted with:
+- inspecting the repository and the replacement Front End B, and building and running Front End B's own test suite in a scratch copy (46/46 passed with both the supplied Windows program and a fresh build from the source);
+- auditing Front End B for the new `AM` type: identifying the files and methods involved in reading, creating, displaying, permitting and writing account types, the existing tests affected, and how an `AM` account behaved under the existing permission checks;
+- searching the repository documents, the AI-usage records of Phases 1 to 5, its saved project memories and its earlier session context for any definition of `AM` permissions, and independently confirming that the available materials defined `AM` as a type but did not define its permissions;
+- after the client clarification was recovered, auditing it against the code: identifying the exact files and methods to change, the cases the wording does not settle, the existing tests that could be affected and the new tests needed, and confirming that the Back End needed no change;
+- proposing that `isAdmin()` keep meaning `AA` only, with separate `isAccountManager()` and `hasAdminPrivileges()` helpers;
+- after David's decisions, implementing the `AM` permission changes on the branch `phase6-frontend-b-am-permissions` in `User.h`, `SessionManager.h` and `FrontEnd.cpp`;
+- adding 11 `AM` permission tests to the Front End B test-generator scripts, regenerating the test input and expected-output files from those scripts, and updating the Front End B README with the clarification, the `AM` behaviour, the test count and the Phase 6 assumptions;
+- validating the change: the original 48-test suite after the source changes (48 passed, 0 failed), the expanded suite (59 passed, 0 failed), and the expanded suite against the pre-change build (the original 48 passed and all 11 new tests failed);
+- restoring generated test files whose only difference after regeneration was their line endings, so that unrelated files were not included in the change set.
+
+What David reviewed and decided:
+- David reviewed each report before any change was made, and made the permission decisions himself: `isAdmin()` stays `AA` only; `AM` cannot buy or sell; `AM` has admin privileges for every other established transaction; `AM` may create and delete `FS`, `BS`, `SS` and `AM` accounts but not `AA` accounts; `AM` uses admin-style addcredit; `AM` may refund and list accounts; the self-delete restriction stays; SEARCH is not changed; the Back End is not changed.
+- The Account Manager recognition work (display, read, write, the `account-manager` name, create support, the `AM` test account, the create and login tests and the listaccounts expected output) and the listaccounts column-width fix were done by David with ChatGPT's help, not by Claude.
+
+What was written into the repository by Claude (at David's request, after his approval of the plan):
+- `phase6/frontend_b/app/User.h`, `SessionManager.h` and `FrontEnd.cpp`;
+- `phase6/frontend_b/app/make_addcredit_tests.sh`, `make_buy_tests.sh`, `make_create_tests.sh`, `make_delete_tests.sh`, `make_list_tests.sh`, `make_refund_tests.sh` and `make_sell_tests.sh`;
+- 33 generated files under `phase6/frontend_b/app/tests/inputs/` and `tests/expected/` for the 11 new tests, produced by running the scripts;
+- `phase6/frontend_b/app/README.md`;
+- `ai_usage/phase6/README.txt` and `ai_usage/phase6/prompt_response_history.txt` (this record), which David reviews before committing.
+
+Git operations by Claude in Phase 6: at David's request Claude fetched `origin` and switched to the branch `phase6-frontend-b-am-permissions`, which David had already created from the updated `main`. Claude also refreshed Git's file index and restored the 141 regenerated test files whose content was unchanged (only their line endings differed). Claude did not stage, commit, push, pull, merge or rebase anything; David committed the permission change himself.
+
+No test defects or system defects were found. The Back End was not changed.
+
+[David] ChatGPT use
+
+ChatGPT was used during Phase 6 for requirements interpretation, code and test review, debugging guidance, Git workflow guidance, documentation drafting and implementation planning. In particular, ChatGPT was used to:
+- review the Phase 6 requirements and help identify David's Front End B responsibilities;
+- review the replacement Front End B and its existing test suite, plan its safe import into `phase6/frontend_b/app`, and verify the untouched baseline of 46/46 passing tests;
+- identify the new `AM` requirement from the project documents, compare the Phase 4 and Phase 5 documentation to determine what was actually specified about `AM`, and advise against inventing `AM` permissions before a client clarification was found;
+- help add the initial `AM` recognition support: display, read and write recognition, the `account-manager` mapping, create support, the `AM` test account, the `AM` create and login tests and the listaccounts expected-output update;
+- help diagnose the initial `listaccounts_success` failure caused by `account-manager` being exactly 15 characters wide, recommend widening the type column from 15 to 16 characters, and review the 48/48 result after the recognition and formatting changes;
+- help review the Phase 4 design document, the Phase 5 report, the UML diagrams and other project evidence about the Account Manager;
+- draft the group message asking whether anyone remembered the missing Account Manager permission clarification, and draft a prompt for Claude to search the repository and history independently for `AM` permission evidence;
+- review the recovered client clarification, interpret it conservatively, and distinguish the confirmed requirements from the still-unspecified SEARCH behaviour;
+- recommend that `isAdmin()` remain `AA` only and that separate `isAccountManager()` and `hasAdminPrivileges()` helpers be used;
+- draft the implementation-audit and implementation prompts given to Claude, and review Claude's audit and implementation results;
+- help verify the branch and merge workflow, advise how to commit and push the `AM` permission follow-up pull request, and help draft its description and the Phase 6 assumptions.
+
+ChatGPT did not directly modify repository files or Git history. ChatGPT reviewed, advised and drafted prompts, messages and documentation; David directed Claude himself and approved every repository change.
+
+[David] Account Manager requirement and Phase 6 assumptions
+
+Client clarification (exact wording): "Add a new usertype AM (Account Manager) that cannot buy or sell, but can do any other transaction with admin privileges. Also, Account Managers cannot delete or create admins."
+
+Confirmed client requirements:
+- `AM` cannot buy or sell.
+- `AM` has admin privileges for the other transactions.
+- `AM` cannot create `AA` admin accounts.
+- `AM` cannot delete `AA` admin accounts.
+
+Implementation interpretations (Phase 6 assumptions):
+- `AM` may create and delete another `AM`, because the client restriction names only admins (`AA`).
+- `AM` uses admin-style addcredit, so it may choose the account to credit.
+- The existing rule that the logged-in account cannot be deleted still applies.
+- SEARCH behaviour for `AM` is unchanged. The separate SEARCH requirement refers to "administrators", and no source states whether an `AM` counts as an administrator for that visibility rule.
+- The wording of the two new error messages ("Account managers cannot create admin accounts." and "Account managers cannot delete admin accounts.") was chosen by the group; the client did not specify it.
+
+Prompts and responses in the history file are summarized rather than reproduced verbatim while preserving the purpose, constraints, affected project areas and substantive AI contribution.
