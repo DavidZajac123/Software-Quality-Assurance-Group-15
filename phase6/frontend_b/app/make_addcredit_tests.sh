@@ -87,3 +87,20 @@ Enter transaction:
 06 buyer01         BS 000025.50
 00 buyer01         BS 000125.50
 EOF
+
+mk addcredit_by_account_manager_other_user <<'EOF'
+login
+manager01
+addcredit
+50
+buyer01
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter amount of credit to add: Enter username to credit: Added $50.00 credit to buyer01.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+06 buyer01         BS 000050.00
+00 manager01       AM 000300.00
+EOF

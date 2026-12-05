@@ -18,9 +18,13 @@ class User {
         double getCredit() const { return credit; }
 
         // Methods to check the user's permissions based on account type
+        // isAdmin is true only for admin (AA) accounts. An account manager (AM) is not an admin,
+        // but has admin privileges for every transaction except buy and sell (client clarification).
         bool isAdmin() const { return accountType == "AA"; }
-        bool canSell() const { return accountType != "BS"; }
-        bool canBuy() const { return accountType != "SS"; }
+        bool isAccountManager() const { return accountType == "AM"; }
+        bool hasAdminPrivileges() const { return isAdmin() || isAccountManager(); }
+        bool canSell() const { return accountType != "BS" && !isAccountManager(); }
+        bool canBuy() const { return accountType != "SS" && !isAccountManager(); }
 
         // Methods to manage the user's credit
         bool hasCredit(double amount) const { return credit + 0.001 >= amount; }

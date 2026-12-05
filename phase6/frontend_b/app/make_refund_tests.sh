@@ -67,3 +67,21 @@ Enter transaction:
 --- transactions
 00 fulluser        FS 000100.00
 EOF
+
+mk refund_by_account_manager_success <<'EOF'
+login
+manager01
+refund
+buyer01
+seller01
+10
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter buyer's username: Enter seller's username: Enter amount of credit to refund: Refunded $10.00 from seller01 to buyer01.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+05 buyer01         seller01        000010.00
+00 manager01       AM 000300.00
+EOF
