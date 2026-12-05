@@ -4,7 +4,7 @@
 **Phase 3: Front End Requirements Testing**
 
 
-A console program in C++ that acts as the point-of-purchase terminal for a games distribution service. It reads commands from standard input, asks follow-up questions, and writes a Daily Transaction File for the Back End. A test suite of 46 automated tests checks it against the requirements.
+A console program in C++ that acts as the point-of-purchase terminal for a games distribution service. It reads commands from standard input, asks follow-up questions, and writes a Daily Transaction File for the Back End. A test suite of 59 automated tests checks it against the requirements.
 
 ---
 
@@ -85,7 +85,7 @@ Use a different name in place of `latest` to keep several runs, for example `./r
 
 Every file ends with a line containing only `END`.
 
-**`currentaccounts.txt`**: 28 characters per line: username (15), type (2), credit (9). Types: `AA` admin, `FS` full-standard, `BS` buy-standard, `SS` sell-standard.
+**`currentaccounts.txt`**: 28 characters per line: username (15), type (2), credit (9). Types: `AA` admin, `FS` full-standard, `BS` buy-standard, `SS` sell-standard, `AM` account-manager.
 ```
 admin01         AA 000500.00
 fulluser        FS 000100.00
@@ -94,6 +94,7 @@ seller01        SS 000050.00
 pooruser        BS 000010.00
 deleteme        FS 000020.00
 sysadmin        AA 000900.00
+manager01       AM 000300.00
 END
 ```
 
@@ -125,4 +126,31 @@ Each test is three files with the same name:
 | `tests/expected/NAME.out` | the expected terminal output |
 | `tests/expected/NAME.etf` | the expected Daily Transaction File |
 
-All 46 tests use the same data files in `data/` (7 accounts, 5 games, 1 collection entry). They cover login, logout, addcredit, create, delete, sell, buy, refund, the list commands and search, and include both valid and invalid actions. Expected results come from the requirements.
+All 59 tests use the same data files in `data/` (8 accounts, 5 games, 1 collection entry). They cover login, logout, addcredit, create, delete, sell, buy, refund, the list commands and search, and include both valid and invalid actions. Expected results come from the requirements. The 46 original tests are unchanged in content; 2 tests were added for Account Manager recognition (create and login) and 11 for Account Manager permissions (section 7).
+
+---
+
+## 7. Account Manager (`AM`) account type (Phase 6)
+
+Client clarification (exact wording):
+
+> "Add a new usertype AM (Account Manager) that cannot buy or sell, but can do any other transaction with admin privileges. Also, Account Managers cannot delete or create admins."
+
+Behaviour implemented:
+
+| Transaction | Account Manager |
+|---|---|
+| `buy`, `sell` | Not permitted ("Your account type is not permitted to do that.") |
+| `create` | Permitted for `full-standard`, `buy-standard`, `sell-standard` and `account-manager`; creating an `admin` is refused ("Account managers cannot create admin accounts.") |
+| `delete` | Permitted for any account that is not an admin, including another account manager; deleting an `admin` is refused ("Account managers cannot delete admin accounts."). As for admins, the account that is logged in cannot be deleted. |
+| `refund`, `listaccounts` | Permitted, as for an admin |
+| `addcredit` | Admin-style: the account manager is asked for the username to credit, and may credit another account |
+| `listgames`, `listcollections`, `search`, `login`, `logout` | As for every other account type |
+
+In the code, `User::isAdmin()` stays true only for `AA`. `User::isAccountManager()` and `User::hasAdminPrivileges()` (true for `AA` and `AM`) were added, with matching `SessionManager` helpers; `canBuy()` and `canSell()` are false for `AM`. The Back End is unchanged: it only stores the account type, and the Daily Transaction File records are the same for every account type.
+
+Phase 6 assumptions:
+
+- The client wording only forbids creating and deleting admins, so an account manager may create and delete other account managers.
+- The two new error messages are our own wording; the client did not specify them.
+- SEARCH is unchanged. The SEARCH requirement hides "administrators who are not selling games" from non-administrators, and no source defines whether an account manager counts as an administrator for that rule. Until that is clarified, an account manager searches like a non-admin user (idle admins are hidden from it), and account managers are never hidden from other users. No SEARCH test for `AM` has been added.

@@ -263,6 +263,11 @@ void FrontEnd::handleCreate() {
         displayError("Unknown account type.");
         return;
     }
+    // An account manager cannot create admin accounts
+    if (session.isAccountManager() && accountType == "AA") {
+        displayError("Account managers cannot create admin accounts.");
+        return;
+    }
 
     // Create the new user with 0.0 credit, add it to the user store, and write a create record to the transaction file
     User newUser(name, accountType, 0.0);
@@ -287,6 +292,11 @@ void FrontEnd::handleDelete() {
     // The admin cannot delete their own account while logged in
     if (name == session.getCurrentUser().getUsername()) {
         displayError("You cannot delete the account you are logged in with.");
+        return;
+    }
+    // An account manager cannot delete admin accounts
+    if (session.isAccountManager() && userToDelete->isAdmin()) {
+        displayError("Account managers cannot delete admin accounts.");
         return;
     }
 
@@ -437,7 +447,7 @@ void FrontEnd::handleAddCredit() {
     string amountText;
     string username = session.getCurrentUser().getUsername();
     if (!promptForInput("Enter amount of credit to add: ", amountText)) return;
-    if (session.isAdmin() && !promptForInput("Enter username to credit: ", username)) return;
+    if (session.hasAdminPrivileges() && !promptForInput("Enter username to credit: ", username)) return;
     username = trim(username);
 
     // The amount must be a valid number greater than 0.0
@@ -485,7 +495,7 @@ bool FrontEnd::isPermitted(const string& command) const {
     const User& user = session.getCurrentUser();
     if (command == "create" || command == "delete" || command == "refund" ||
         command == "listaccounts") {
-        return user.isAdmin();
+        return user.hasAdminPrivileges();
     }
     if (command == "sell") return user.canSell();
     if (command == "buy") return user.canBuy();

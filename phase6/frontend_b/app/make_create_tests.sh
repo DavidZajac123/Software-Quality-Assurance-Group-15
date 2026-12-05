@@ -97,3 +97,53 @@ Enter transaction:
 01 newmanager      AM 000000.00
 00 admin01         AA 000500.00
 EOF
+
+mk create_by_account_manager_full_standard <<'EOF'
+login
+manager01
+create
+newplayer
+full-standard
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User newplayer created.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+01 newplayer       FS 000000.00
+00 manager01       AM 000300.00
+EOF
+
+mk create_by_account_manager_account_manager <<'EOF'
+login
+manager01
+create
+newmanager
+account-manager
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User newmanager created.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+01 newmanager      AM 000000.00
+00 manager01       AM 000300.00
+EOF
+
+mk create_fail_5_account_manager_cannot_create_admin <<'EOF'
+login
+manager01
+create
+newadmin
+admin
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): Error: Account managers cannot create admin accounts.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF

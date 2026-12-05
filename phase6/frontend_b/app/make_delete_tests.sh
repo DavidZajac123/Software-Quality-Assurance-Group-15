@@ -61,3 +61,55 @@ Enter transaction:
 --- transactions
 00 admin01         AA 000500.00
 EOF
+
+mk delete_by_account_manager_success <<'EOF'
+login
+manager01
+delete
+deleteme
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter username to delete: User deleteme deleted.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+02 deleteme        FS 000020.00
+00 manager01       AM 000300.00
+EOF
+
+mk delete_by_account_manager_account_manager <<'EOF'
+login
+manager01
+create
+newmanager
+account-manager
+delete
+newmanager
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User newmanager created.
+Enter transaction: Enter username to delete: User newmanager deleted.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+01 newmanager      AM 000000.00
+02 newmanager      AM 000000.00
+00 manager01       AM 000300.00
+EOF
+
+mk delete_fail_4_account_manager_cannot_delete_admin <<'EOF'
+login
+manager01
+delete
+sysadmin
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter username to delete: Error: Account managers cannot delete admin accounts.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF

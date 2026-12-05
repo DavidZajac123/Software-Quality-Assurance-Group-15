@@ -101,3 +101,17 @@ Enter transaction:
 03 Portal                     admin01         009.99
 00 admin01         AA 000500.00
 EOF
+
+mk buy_fail_6_account_manager_cannot_buy <<'EOF'
+login
+manager01
+buy
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Error: Your account type is not permitted to do that.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF

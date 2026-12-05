@@ -96,3 +96,17 @@ Enter transaction:
 --- transactions
 00 buyer01         BS 000100.00
 EOF
+
+mk sell_fail_6_account_manager_cannot_sell <<'EOF'
+login
+manager01
+sell
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Error: Your account type is not permitted to do that.
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF
