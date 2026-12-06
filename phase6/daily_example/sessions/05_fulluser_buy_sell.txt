@@ -1,0 +1,9 @@
+login
+fulluser
+buy
+Spiderman
+seller01
+sell
+Portal 2
+9.99
+logout

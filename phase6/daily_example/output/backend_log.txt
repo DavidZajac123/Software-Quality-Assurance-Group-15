@@ -1,0 +1,1 @@
+ERROR: Failed constraint: Buyer 'buyer01' has insufficient credit. (transaction: 04 GTA V                      deleteme        buyer01         060.00)
