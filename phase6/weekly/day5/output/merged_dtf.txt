@@ -1,0 +1,10 @@
+02 helper1         BS 000017.50
+00 manager01       AM 000300.00
+04 Hades II                   fulluser        newbie          029.99
+04 Minecraft                  fulluser        newbie          020.00
+00 newbie          BS 000950.01
+04 Hades                      seller01        gamer1          024.99
+00 gamer1          FS 000097.52
+05 newbie          fulluser        000020.00
+00 sysadmin        AA 000900.00
+00                    000000.00

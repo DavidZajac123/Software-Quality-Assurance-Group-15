@@ -1,0 +1,12 @@
+login
+admin01
+create
+gamer1
+full-standard
+create
+shopkeep
+sell-standard
+addcredit
+40.00
+pooruser
+logout

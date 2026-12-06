@@ -1,0 +1,11 @@
+Celeste                    fulluser       
+Spiderman                  buyer01        
+Celeste                    buyer01        
+Hollow Knight              buyer01        
+Factorio                   gamer1         
+Terraria                   gamer1         
+Portal 2                   helper1        
+Stardew Valley             helper1        
+Factorio                   fulluser       
+Spiderman                  pooruser       
+END

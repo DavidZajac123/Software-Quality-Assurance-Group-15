@@ -1,0 +1,9 @@
+login
+fulluser
+buy
+Factorio
+shopkeep
+sell
+Hades II
+29.99
+logout

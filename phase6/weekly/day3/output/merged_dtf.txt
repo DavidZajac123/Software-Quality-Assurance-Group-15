@@ -1,0 +1,14 @@
+04 Factorio                   shopkeep        gamer1          030.00
+04 Terraria                   seller01        gamer1          009.99
+00 gamer1          FS 000110.01
+04 Portal 2                   shopkeep        helper1         009.99
+04 Stardew Valley             gamer1          helper1         012.50
+00 helper1         BS 000007.51
+04 Hades                      seller01        helper1         024.99
+00 helper1         BS 000005.01
+01 newbie          BS 000000.00
+00 admin01         AA 000519.99
+01 newbie          SS 000000.00
+02 deleteme        FS 000020.00
+00 sysadmin        AA 000900.00
+00                    000000.00

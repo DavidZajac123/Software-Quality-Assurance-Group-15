@@ -1,0 +1,3 @@
+01 manager02       AM 000000.00
+05 helper1         shopkeep        000009.99
+00 manager01       AM 000300.00

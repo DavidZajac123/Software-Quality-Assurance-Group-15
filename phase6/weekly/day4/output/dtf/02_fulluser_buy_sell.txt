@@ -1,0 +1,3 @@
+04 Factorio                   shopkeep        fulluser        030.00
+03 Hades II                   fulluser        029.99
+00 fulluser        FS 000095.00

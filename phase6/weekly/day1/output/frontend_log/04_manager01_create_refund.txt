@@ -1,0 +1,18 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User helper1 created.
+Enter transaction: Enter buyer's username: Enter seller's username: Enter amount of credit to refund: Refunded $5.00 from seller01 to buyer01.
+Enter transaction: Active accounts:
+Username        Type            Credit
+admin01         admin           500.00
+fulluser        full-standard   100.00
+buyer01         buy-standard    105.00
+seller01        sell-standard   45.00
+pooruser        buy-standard    10.00
+deleteme        full-standard   20.00
+sysadmin        admin           900.00
+manager01       account-manager 300.00
+helper1         buy-standard    0.00
+9 account(s).
+Enter transaction: Logged out.
+Enter transaction: 

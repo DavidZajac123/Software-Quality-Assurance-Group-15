@@ -1,0 +1,9 @@
+login
+gamer1
+buy
+Factorio
+shopkeep
+buy
+Terraria
+seller01
+logout

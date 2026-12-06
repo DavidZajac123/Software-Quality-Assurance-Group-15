@@ -1,0 +1,7 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as admin01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User gamer1 created.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User shopkeep created.
+Enter transaction: Enter amount of credit to add: Enter username to credit: Added $40.00 credit to pooruser.
+Enter transaction: Logged out.
+Enter transaction: 

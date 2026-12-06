@@ -1,0 +1,9 @@
+login
+helper1
+buy
+Portal 2
+shopkeep
+buy
+Stardew Valley
+gamer1
+logout

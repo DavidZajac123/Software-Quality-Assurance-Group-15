@@ -1,0 +1,8 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): Error: Account managers cannot create admin accounts.
+Enter transaction: Enter new username: Enter account type (admin, full-standard, buy-standard, sell-standard, account-manager): User manager02 created.
+Enter transaction: Enter username to delete: Error: Account managers cannot delete admin accounts.
+Enter transaction: Enter buyer's username: Enter seller's username: Enter amount of credit to refund: Refunded $9.99 from shopkeep to helper1.
+Enter transaction: Logged out.
+Enter transaction: 

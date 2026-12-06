@@ -1,0 +1,6 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as shopkeep.
+Enter transaction: Enter game name: Enter price in dollars (e.g. 15.00): Factorio is now for sale.
+Enter transaction: Enter game name: Enter price in dollars (e.g. 15.00): Portal 2 is now for sale.
+Enter transaction: Logged out.
+Enter transaction: 

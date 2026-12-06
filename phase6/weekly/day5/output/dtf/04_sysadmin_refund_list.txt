@@ -1,0 +1,2 @@
+05 newbie          fulluser        000020.00
+00 sysadmin        AA 000900.00

@@ -1,0 +1,6 @@
+login
+manager01
+delete
+helper1
+buy
+logout

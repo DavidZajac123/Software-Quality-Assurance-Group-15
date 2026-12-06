@@ -1,0 +1,9 @@
+login
+shopkeep
+sell
+Factorio
+30.00
+sell
+Portal 2
+9.99
+logout

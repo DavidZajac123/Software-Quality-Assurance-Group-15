@@ -1,0 +1,15 @@
+login
+manager01
+create
+boss2
+admin
+create
+manager02
+account-manager
+delete
+sysadmin
+refund
+helper1
+shopkeep
+9.99
+logout

@@ -1,0 +1,11 @@
+01 manager02       AM 000000.00
+05 helper1         shopkeep        000009.99
+00 manager01       AM 000300.00
+04 Factorio                   shopkeep        fulluser        030.00
+03 Hades II                   fulluser        029.99
+00 fulluser        FS 000095.00
+06 newbie          BS 001000.00
+00 admin01         AA 000519.99
+04 Spiderman                  seller01        pooruser        015.00
+00 pooruser        BS 000035.00
+00                    000000.00

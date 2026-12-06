@@ -1,0 +1,8 @@
+login
+sysadmin
+refund
+newbie
+fulluser
+20.00
+listaccounts
+logout

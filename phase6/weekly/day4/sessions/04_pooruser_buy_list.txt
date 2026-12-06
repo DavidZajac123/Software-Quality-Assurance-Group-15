@@ -1,0 +1,7 @@
+login
+pooruser
+buy
+Spiderman
+seller01
+listgames
+logout
