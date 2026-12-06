@@ -62,6 +62,25 @@ Enter transaction:
 00 fulluser        FS 000100.00
 EOF
 
+mk search_account_manager_sees_idle_admin <<'EOF'
+login
+manager01
+search
+sys
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter search text: Games matching "sys":
+0 game(s).
+Users matching "sys":
+  sysadmin
+1 user(s).
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF
+
 mk search_case_insensitive <<'EOF'
 login
 buyer01
