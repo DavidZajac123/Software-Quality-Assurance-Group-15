@@ -78,3 +78,54 @@ Implementation interpretations (Phase 6 assumptions):
 - The wording of the two new error messages ("Account managers cannot create admin accounts." and "Account managers cannot delete admin accounts.") was chosen by the group; the client did not specify it.
 
 Prompts and responses in the history file are summarized rather than reproduced verbatim while preserving the purpose, constraints, affected project areas and substantive AI contribution.
+
+[Raihan] Tools used
+
+- Claude (Claude desktop app), Claude Opus 5.5 model, 2-5 December 2026, and Claude Sonnet 5.5 for one pull-request description edit on 5 December 2026.
+
+Raihan's prompt and response history is recorded in `prompt_response_history.txt`.
+
+[Raihan] Phase 6 ownership
+
+Raihan took the Daily script (`phase6/scripts/daily.sh`), one complete Daily run
+(`phase6/daily_example/`) and the check of Front End B's support for the AM (Account Manager)
+account type.
+
+[Raihan] Claude use
+
+Claude assisted with:
+- breaking down the Phase 6 handout and David's proposed task split, including defining the Daily
+  script's CLI interface (sessions folder, input folder, output folder) so the Weekly script could
+  be developed concurrently;
+- identifying that AM support in Front End B needed an owner (per Phase 4 README, L1) and retrieving
+  the client's AM definition from the 10 November 2026 notes;
+- checking Front End B's CLI argument requirements and spotting that `User.h` on main gave AM buy/sell
+  permissions without admin privileges, contradicting the client's definition;
+- writing `phase6/scripts/daily.sh` (running Front End B per session, saving separate daily
+  transaction files, merging them into `merged_dtf.txt` with a single trailing `00` record, and
+  invoking the Back End);
+- building the example day (six sessions covering create, addcredit, sell, buy, refund, and delete,
+  plus a second session testing intra-day credit limits), running it, checking every new balance by
+  hand, and running a second day on its output to check the carryover;
+- troubleshooting PowerShell's `bash` command defaulting to WSL instead of Git Bash;
+- drafting the group updates, the commit and pull-request text, and these AI-usage entries;
+- after the Phase 6 merges, checking main: finding that this record had been dropped, reviewing
+  David's AM change, building Front End B and running its 11 new AM tests, re-running the example
+  day, running an AM session through both programs, and pointing out the SEARCH gap.
+
+What Raihan reviewed and decided:
+- Raihan wrote and tested `phase6/scripts/daily.sh` and created the test cases in `phase6/daily_example/`
+  in his local repository;
+- Raihan executed `daily.sh` on his machine via Git Bash, manually verified every resulting account
+  balance, and ran a second-day carryover test before opening the pull request;
+- Raihan reviewed and merged David's Front End B pull request, reported the `User.h` AM permission
+  issue to the group, and wrote the group updates and AI usage logs;
+- Raihan performed all Git operations (branching, committing, pushing, and opening the pull request)
+  manually.
+- Raihan reviewed and merged David's Front End B pull request, reported the `User.h` AM permission
+  issue to the group, and posted the group updates;
+
+Files Claude assisted with:
+- `phase6/scripts/daily.sh`;
+- `phase6/daily_example/` (the 6 session files, the input master files and the generated output);
+- Raihan's entries in `ai_usage/phase6/README.txt` and `prompt_response_history.txt`.
