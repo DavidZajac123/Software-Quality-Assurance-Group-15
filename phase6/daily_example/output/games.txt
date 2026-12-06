@@ -1,0 +1,7 @@
+Spiderman                  seller01        015.00
+Hades                      seller01        024.99
+Celeste                    admin01         019.99
+Minecraft                  fulluser        020.00
+Stardew Valley             seller01        014.99
+Portal 2                   fulluser        009.99
+END

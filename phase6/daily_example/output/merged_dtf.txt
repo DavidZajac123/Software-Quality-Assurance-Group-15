@@ -1,0 +1,17 @@
+01 newplayer       FS 000000.00
+06 pooruser        BS 000050.00
+00 admin01         AA 000500.00
+03 Stardew Valley             seller01        014.99
+00 seller01        SS 000050.00
+04 Hades                      seller01        buyer01         024.99
+04 Celeste                    admin01         buyer01         019.99
+00 buyer01         BS 000055.02
+04 GTA V                      deleteme        buyer01         060.00
+00 buyer01         BS 000040.00
+04 Spiderman                  seller01        fulluser        015.00
+03 Portal 2                   fulluser        009.99
+00 fulluser        FS 000085.00
+05 buyer01         seller01        000005.00
+02 deleteme        FS 000020.00
+00 sysadmin        AA 000900.00
+00                    000000.00
