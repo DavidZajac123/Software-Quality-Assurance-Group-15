@@ -222,7 +222,7 @@ void FrontEnd::handleSearch() {
     for (const User& user : users.getUsers()) {
         bool nameMatches = containsText(user.getUsername(), query);
         bool hiddenFromThisUser =
-            !session.isAdmin() && user.isAdmin() && !games.sellsGames(user.getUsername());
+            !session.hasAdminPrivileges() && user.isAdmin() && !games.sellsGames(user.getUsername());
         if (nameMatches && !hiddenFromThisUser) {
             output << "  " << user.getUsername() << "\n";
             userCount++;
