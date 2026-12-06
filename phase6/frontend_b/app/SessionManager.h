@@ -30,6 +30,12 @@ class SessionManager {
         // Returns true if the current user is an admin, false otherwise. If no user is logged in, returns false
         bool isAdmin() const { return loggedIn && currentUser.isAdmin(); }
 
+        // Returns true if the current user is an account manager. If no user is logged in, returns false
+        bool isAccountManager() const { return loggedIn && currentUser.isAccountManager(); }
+
+        // Returns true if the current user is an admin or an account manager. If no user is logged in, returns false
+        bool hasAdminPrivileges() const { return loggedIn && currentUser.hasAdminPrivileges(); }
+
         const User& getCurrentUser() const { return currentUser; }
 
         // Records the amount of credit added to the current user's account during this session

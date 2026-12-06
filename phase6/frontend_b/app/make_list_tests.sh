@@ -76,3 +76,27 @@ Enter transaction:
 --- transactions
 00 fulluser        FS 000100.00
 EOF
+
+mk listaccounts_by_account_manager_success <<'EOF'
+login
+manager01
+listaccounts
+logout
+--- terminal
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Active accounts:
+Username        Type            Credit
+admin01         admin           500.00
+fulluser        full-standard   100.00
+buyer01         buy-standard    100.00
+seller01        sell-standard   50.00
+pooruser        buy-standard    10.00
+deleteme        full-standard   20.00
+sysadmin        admin           900.00
+manager01       account-manager 300.00
+8 account(s).
+Enter transaction: Logged out.
+Enter transaction: 
+--- transactions
+00 manager01       AM 000300.00
+EOF
