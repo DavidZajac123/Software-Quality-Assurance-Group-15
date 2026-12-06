@@ -1,0 +1,11 @@
+login
+manager01
+create
+helper1
+buy-standard
+refund
+buyer01
+seller01
+5.00
+listaccounts
+logout

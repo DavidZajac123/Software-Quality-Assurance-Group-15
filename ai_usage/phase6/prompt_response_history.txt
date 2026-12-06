@@ -180,5 +180,54 @@ Claude:
 - reviewed the remaining checklist items to wrap up the branch (local verification, committing,
   pushing, opening a pull request, and updating the group).
 - drafted Raihan's entries in ai_usage/phase6/README.txt and prompt_response_history.txt.
+========================================================================
+[Raihan] Claude Entry 5 - Check of Main After the Merges
+5 December 2026 (Claude Opus 5.5)
 
+[Raihan] Prompt Summary:
+
+Shared the pull output after both Phase 6 pull requests were merged into main, asked Claude to check
+the changes, and asked Claude to give him any AI-record text to paste instead of writing these files.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- found that `ai_usage/phase6/README.txt` and `prompt_response_history.txt` on main kept only David's
+  versions, so Raihan's record was missing, and that the history file had no entries at all;
+- reviewed David's AM change (`User.h`, `SessionManager.h`, `FrontEnd.cpp`) against the client's
+  definition: AM cannot buy or sell, has admin privileges for create, delete, refund, listaccounts and
+  addcredit, and cannot create or delete admins;
+- built Front End B from main and ran its 11 new AM tests (11 passed), re-ran the example day with the
+  new Front End B (output identical to the committed example), and ran an AM session through both
+  programs (create, addcredit and refund accepted; creating an admin, deleting an admin and buying
+  refused; the Back End applied every record);
+- pointed out that SEARCH still hides admins who sell no games from an AM, although the client gives AM
+  admin privileges in every transaction except buy and sell and introduced SEARCH as a transaction;
+- drafted the restored record and the corrections to it, the commit messages, the pull-request
+  description and the message to the group.
+
+========================================================================
+[Raihan] Claude Entry 6 - Weekly Script and Five-Day Run
+6 December 2026 (Claude Opus 5.5)
+
+[Raihan] Prompt Summary:
+
+Shared David's independent rerun of the Daily example (it passed) and asked what to do next to finish
+Phase 6, with any file changes given in chat for Raihan to paste.
+
+[Raihan] Claude Response Summary:
+
+Claude:
+- checked main: the Weekly script and the five days of sessions were not there yet, the SEARCH change
+  was not made, and Raihan's corrected AI record had not reached main;
+- wrote `phase6/scripts/weekly.sh`, which runs `daily.sh` five times, each day reading the previous
+  day's master files, and stops at the first day that fails;
+- wrote `phase6/weekly/make_sessions.sh`, which writes 22 sessions over five days that build on each
+  other: new users and listings used the next day, AM sessions (admin-style addcredit, refund,
+  creating an AM; buy, sell, admin create and admin delete refused), a day of conflicting sessions
+  that the Back End rejects, the per-session credit limit, and deletes;
+- ran the week in Claude's own workspace and checked every day's balances, listings and collection
+  by hand;
+- gave both files, the commands, the expected day 5 balances and these record entries in chat for
+  Raihan to paste, and confirmed that Raihan's run matched Claude's.
 End of Raihan's Claude record.

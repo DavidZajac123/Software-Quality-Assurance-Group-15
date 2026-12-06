@@ -1,0 +1,2 @@
+ERROR: Failed constraint: Buyer 'helper1' has insufficient credit. (transaction: 04 Hades                      seller01        helper1         024.99)
+ERROR: Failed constraint: User 'newbie' already exists. (transaction: 01 newbie          SS 000000.00)

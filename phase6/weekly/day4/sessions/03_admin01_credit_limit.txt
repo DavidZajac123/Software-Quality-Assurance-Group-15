@@ -1,0 +1,9 @@
+login
+admin01
+addcredit
+1000.00
+newbie
+addcredit
+1.00
+newbie
+logout

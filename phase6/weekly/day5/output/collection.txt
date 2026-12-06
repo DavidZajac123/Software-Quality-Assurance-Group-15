@@ -1,0 +1,12 @@
+Celeste                    fulluser       
+Spiderman                  buyer01        
+Celeste                    buyer01        
+Hollow Knight              buyer01        
+Factorio                   gamer1         
+Terraria                   gamer1         
+Factorio                   fulluser       
+Spiderman                  pooruser       
+Hades II                   newbie         
+Minecraft                  newbie         
+Hades                      gamer1         
+END

@@ -1,0 +1,9 @@
+login
+seller01
+sell
+Hollow Knight
+14.99
+sell
+Terraria
+9.99
+logout

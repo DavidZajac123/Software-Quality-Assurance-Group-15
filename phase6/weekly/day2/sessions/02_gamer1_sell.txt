@@ -1,0 +1,6 @@
+login
+gamer1
+sell
+Stardew Valley
+12.50
+logout

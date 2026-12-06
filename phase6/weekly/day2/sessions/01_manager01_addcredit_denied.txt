@@ -1,0 +1,11 @@
+login
+manager01
+addcredit
+150.00
+gamer1
+addcredit
+30.00
+helper1
+buy
+sell
+logout

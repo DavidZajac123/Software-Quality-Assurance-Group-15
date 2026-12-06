@@ -1,0 +1,10 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as fulluser.
+Enter transaction: Enter amount of credit to add: Added $25.00 credit to fulluser.
+Enter transaction: Enter search text: Games matching "Ha":
+  Hades                      seller01        24.99
+1 game(s).
+Users matching "Ha":
+0 user(s).
+Enter transaction: Logged out.
+Enter transaction: 

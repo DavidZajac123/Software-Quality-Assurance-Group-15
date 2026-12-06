@@ -1,0 +1,8 @@
+login
+sysadmin
+create
+newbie
+sell-standard
+delete
+deleteme
+logout

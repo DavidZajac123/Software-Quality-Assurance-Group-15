@@ -1,0 +1,8 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as manager01.
+Enter transaction: Enter amount of credit to add: Enter username to credit: Added $150.00 credit to gamer1.
+Enter transaction: Enter amount of credit to add: Enter username to credit: Added $30.00 credit to helper1.
+Enter transaction: Error: Your account type is not permitted to do that.
+Enter transaction: Error: Your account type is not permitted to do that.
+Enter transaction: Logged out.
+Enter transaction: 

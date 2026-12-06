@@ -1,0 +1,20 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as sysadmin.
+Enter transaction: Enter buyer's username: Enter seller's username: Enter amount of credit to refund: Refunded $20.00 from fulluser to newbie.
+Enter transaction: Active accounts:
+Username        Type            Credit
+admin01         admin           519.99
+fulluser        full-standard   75.00
+buyer01         buy-standard    55.02
+seller01        sell-standard   99.98
+pooruser        buy-standard    35.00
+sysadmin        admin           900.00
+manager01       account-manager 300.00
+gamer1          full-standard   122.51
+shopkeep        sell-standard   60.00
+helper1         buy-standard    17.50
+newbie          buy-standard    1020.00
+manager02       account-manager 0.00
+12 account(s).
+Enter transaction: Logged out.
+Enter transaction: 

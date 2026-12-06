@@ -112,6 +112,9 @@ Claude assisted with:
 - after the Phase 6 merges, checking main: finding that this record had been dropped, reviewing
   David's AM change, building Front End B and running its 11 new AM tests, re-running the example
   day, running an AM session through both programs, and pointing out the SEARCH gap.
+- writing `phase6/scripts/weekly.sh` and `phase6/weekly/make_sessions.sh` (22 sessions over five days,
+  including AM sessions and a day of conflicting sessions), running the week and checking every day's
+  balances by hand.
 
 What Raihan reviewed and decided:
 - Raihan wrote and tested `phase6/scripts/daily.sh` and created the test cases in `phase6/daily_example/`
@@ -124,8 +127,14 @@ What Raihan reviewed and decided:
   manually.
 - Raihan reviewed and merged David's Front End B pull request, reported the `User.h` AM permission
   issue to the group, and posted the group updates;
+- Raihan pasted Claude's `weekly.sh` and `make_sessions.sh` into the repository, ran the Weekly script
+  with Git Bash and checked that its day 5 files matched Claude's run before opening the pull request;
+- Raihan performed all Git operations (branching, committing, pushing, opening and merging the pull
+  requests) manually.
 
 Files Claude assisted with:
 - `phase6/scripts/daily.sh`;
 - `phase6/daily_example/` (the 6 session files, the input master files and the generated output);
 - Raihan's entries in `ai_usage/phase6/README.txt` and `prompt_response_history.txt`.
+- `phase6/scripts/weekly.sh` and `phase6/weekly/` (the session generator, the five days of sessions
+  and their output).

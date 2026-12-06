@@ -1,0 +1,7 @@
+login
+fulluser
+addcredit
+25.00
+search
+Ha
+logout

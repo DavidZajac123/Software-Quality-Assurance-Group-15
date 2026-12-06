@@ -1,0 +1,6 @@
+Games Distribution Front End. Enter a transaction code (type login to begin).
+Enter transaction: Enter username: Logged in as newbie.
+Enter transaction: Enter game name: Enter seller's username: Bought Hades II for $29.99 from fulluser.
+Enter transaction: Enter game name: Enter seller's username: Bought Minecraft for $20.00 from fulluser.
+Enter transaction: Logged out.
+Enter transaction: 

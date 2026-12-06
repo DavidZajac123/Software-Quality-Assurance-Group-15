@@ -1,0 +1,4 @@
+01 gamer1          FS 000000.00
+01 shopkeep        SS 000000.00
+06 pooruser        BS 000040.00
+00 admin01         AA 000500.00

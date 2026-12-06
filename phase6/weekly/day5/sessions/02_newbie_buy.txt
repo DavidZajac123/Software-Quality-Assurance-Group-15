@@ -1,0 +1,9 @@
+login
+newbie
+buy
+Hades II
+fulluser
+buy
+Minecraft
+fulluser
+logout

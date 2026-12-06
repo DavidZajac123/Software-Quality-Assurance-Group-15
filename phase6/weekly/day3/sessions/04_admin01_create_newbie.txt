@@ -1,0 +1,6 @@
+login
+admin01
+create
+newbie
+buy-standard
+logout

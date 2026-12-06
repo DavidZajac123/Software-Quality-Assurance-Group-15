@@ -1,0 +1,3 @@
+04 Factorio                   shopkeep        gamer1          030.00
+04 Terraria                   seller01        gamer1          009.99
+00 gamer1          FS 000110.01

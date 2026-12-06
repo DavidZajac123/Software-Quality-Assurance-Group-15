@@ -1,0 +1,10 @@
+login
+buyer01
+buy
+Spiderman
+seller01
+buy
+Celeste
+admin01
+listcollections
+logout

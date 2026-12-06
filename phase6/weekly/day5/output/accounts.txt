@@ -1,0 +1,12 @@
+admin01         AA 000519.99
+fulluser        FS 000124.99
+buyer01         BS 000055.02
+seller01        SS 000124.97
+pooruser        BS 000035.00
+sysadmin        AA 000900.00
+manager01       AM 000300.00
+gamer1          FS 000097.52
+shopkeep        SS 000060.00
+newbie          BS 000970.01
+manager02       AM 000000.00
+END
