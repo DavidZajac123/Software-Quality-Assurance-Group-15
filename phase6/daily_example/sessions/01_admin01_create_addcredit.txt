@@ -1,0 +1,9 @@
+login
+admin01
+create
+newplayer
+full-standard
+addcredit
+50.00
+pooruser
+logout
