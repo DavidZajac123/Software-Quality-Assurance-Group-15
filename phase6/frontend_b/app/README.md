@@ -48,7 +48,7 @@ Or compile every `.cpp` file in the folder at once:
 g++ -o distribution-system *.cpp
 ```
 
-This creates the program `FrontEnd` (`FrontEnd.exe` on Windows).
+This creates the program `distribution-system` (`distribution-system.exe` on Windows).
 
 ---
 

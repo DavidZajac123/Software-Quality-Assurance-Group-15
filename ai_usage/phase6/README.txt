@@ -11,7 +11,7 @@ David's prompt and response history is recorded in `prompt_response_history.txt`
 
 [David] Phase 6 ownership and group context
 
-In Phase 6, Front End B (the replacement Front End supplied by the client) and the group's Python Back End remain separate programs that communicate through text files. Raihan owns the Daily script, and Sanjith owns the Weekly script and the five-day transaction-session data. David owns the Front End B requirement-change support and its tests, and later integration verification and documentation.
+In Phase 6, Front End B (the replacement Front End supplied by the client) and the group's Python Back End remain separate programs that communicate through text files. Raihan owns the Daily script, and also wrote the Weekly script and the five-day transaction-session data (pull request #30). David owns the Front End B requirement-change support and its tests, and later integration verification and documentation.
 
 The requirement change in David's area is the Account Manager (`AM`) account type. The Back End already accepted, stored and wrote `AM` from Phase 4 (decision B7), but the original Front End B recognised only `AA`, `FS`, `BS` and `SS`.
 
