@@ -151,3 +151,5 @@ Files Claude assisted with:
 - Raihan's entries in `ai_usage/phase6/README.txt` and `prompt_response_history.txt`.
 - `phase6/scripts/weekly.sh` and `phase6/weekly/` (the session generator, the five days of sessions
   and their output).
+
+Sanjith used no Generative AI for this project phase.
